@@ -1,0 +1,39 @@
+name: Build Go executable
+
+on:
+  push:
+    branches:
+      - "**"
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build-windows-exe:
+    name: Build flasher.exe
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: "1.22"
+          cache: true
+
+      - name: Resolve dependencies
+        run: go mod download
+
+      - name: Run tests
+        run: go test ./...
+
+      - name: Build Windows executable
+        run: go build -o flasher.exe ./cmd/flasher
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: flasher-exe-${{ github.sha }}
+          path: flasher.exe
+          if-no-files-found: error

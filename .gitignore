@@ -27,6 +27,9 @@ go.work.sum
 # env file
 .env
 
+# Локальные мемы (каталог создаётся при запуске)
+images/
+
 # Editor/IDE
 # .idea/
 # .vscode/
